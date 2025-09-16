@@ -9,6 +9,7 @@ import {
 } from './ui/accordion';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { eapModules } from '../data/eap-structure';
 import type { EapModule } from '../data/eap-structure';
 
@@ -38,31 +39,35 @@ function ModuleAccordion({
   return (
     <AccordionItem value={module.id} className="border-none">
       <AccordionTrigger
-        className={`rounded-xl px-3 py-3 hover:no-underline ${
-          isActiveModule ? 'bg-sidebar-accent/50 text-foreground' : 'text-foreground'
+        className={`group relative overflow-hidden rounded-2xl px-4 py-4 text-left transition-all duration-200 hover:no-underline ${
+          isActiveModule
+            ? 'bg-gradient-to-r from-primary/90 via-accent-copper/85 to-secondary/75 text-primary-foreground shadow-[0_18px_35px_-18px_rgba(139,69,19,0.55)] ring-1 ring-secondary/40'
+            : 'text-foreground hover:bg-sidebar-accent/70'
         }`}
         onClick={() => onModuleChange?.(module.id)}
       >
         <div className="flex items-start gap-3 text-left">
           <span
-            className={`rounded-lg p-2 ${
+            className={`rounded-xl p-2.5 shadow-sm transition-all duration-200 ${
               isActiveModule
-                ? 'bg-primary text-primary-foreground shadow-sm'
-                : 'bg-muted text-muted-foreground'
+                ? 'bg-primary/90 text-primary-foreground shadow-primary/30 ring-1 ring-secondary/50'
+                : 'bg-muted text-muted-foreground group-hover:bg-primary/15 group-hover:text-primary'
             }`}
           >
             <module.icon className="h-5 w-5" />
           </span>
           <div className="space-y-1">
-            <p className="text-sm font-semibold leading-tight">{module.label}</p>
-            <p className="text-xs text-muted-foreground leading-snug">
+            <p className="text-sm font-semibold leading-tight tracking-tight">
+              {module.label}
+            </p>
+            <p className="text-xs leading-snug text-muted-foreground/80">
               {module.description}
             </p>
           </div>
         </div>
       </AccordionTrigger>
       <AccordionContent className="pb-4 pt-2">
-        <div className="space-y-1 pl-3">
+        <div className="space-y-1.5 pl-4">
           {module.submodules.map((submodule) => {
             const isActiveSubmodule = activeSubmoduleId === submodule.id;
 
@@ -70,17 +75,24 @@ function ModuleAccordion({
               <Button
                 key={submodule.id}
                 variant={isActiveSubmodule ? 'default' : 'ghost'}
-                className={`w-full justify-start text-sm font-medium ${
+                className={`group w-full justify-between text-sm font-semibold tracking-tight transition-all duration-200 ${
                   isActiveSubmodule
-                    ? 'bg-primary text-primary-foreground shadow-sm'
-                    : 'text-muted-foreground hover:bg-sidebar-accent/60'
+                    ? 'bg-gradient-to-r from-primary via-accent-copper to-secondary text-primary-foreground shadow-[0_18px_32px_-18px_rgba(139,69,19,0.6)]'
+                    : 'text-muted-foreground hover:bg-sidebar-accent/70 hover:text-foreground'
                 }`}
                 onClick={() => {
                   onModuleChange?.(module.id);
                   onSubmoduleChange?.(submodule.id);
                 }}
               >
-                {submodule.label}
+                <span>{submodule.label}</span>
+                <ArrowUpRight
+                  className={`h-4 w-4 transition-all duration-200 ${
+                    isActiveSubmodule
+                      ? 'opacity-100'
+                      : '-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                  }`}
+                />
               </Button>
             );
           })}
@@ -119,9 +131,11 @@ export function PetiumSidebar({
           {collapsed ? <PetiumLogo size="sm" variant="icon" /> : <PetiumLogo size="md" />}
         </div>
         {!collapsed && (
-          <div className="mt-4 text-center space-y-1">
-            <p className="text-sm font-semibold text-foreground">EAP PETSOFT</p>
-            <p className="text-xs text-muted-foreground">
+          <div className="mt-4 space-y-2 text-center">
+            <span className="inline-flex items-center justify-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-primary shadow-sm">
+              <Sparkles className="h-3 w-3" /> Petium Atlas
+            </span>
+            <p className="text-xs leading-snug text-muted-foreground">
               Navegação estruturada por módulos do PETIUM
             </p>
           </div>
@@ -161,10 +175,10 @@ export function PetiumSidebar({
                         <Button
                           variant={isActive ? 'default' : 'ghost'}
                           size="icon"
-                          className={`h-12 w-12 rounded-xl ${
+                          className={`h-12 w-12 rounded-2xl shadow-sm transition-all duration-200 ${
                             isActive
-                              ? 'bg-primary text-primary-foreground shadow-sm'
-                              : 'text-muted-foreground hover:bg-sidebar-accent/80'
+                              ? 'bg-gradient-to-br from-primary via-accent-copper to-secondary text-primary-foreground shadow-[0_18px_30px_-18px_rgba(139,69,19,0.6)]'
+                              : 'text-muted-foreground hover:bg-sidebar-accent/80 hover:text-foreground'
                           }`}
                           onClick={() => onModuleChange?.(module.id)}
                         >
@@ -179,7 +193,7 @@ export function PetiumSidebar({
                   <PopoverContent
                     side="right"
                     align="start"
-                    className="w-72 space-y-4 p-4"
+                    className="w-72 space-y-4 rounded-2xl border border-primary/25 bg-background/95 p-4 shadow-[0_18px_40px_-22px_rgba(139,69,19,0.55)] backdrop-blur-sm"
                   >
                     <div className="space-y-1">
                       <p className="text-sm font-semibold text-foreground">
@@ -197,10 +211,10 @@ export function PetiumSidebar({
                           <Button
                             key={submodule.id}
                             variant={isActiveSubmodule ? 'default' : 'ghost'}
-                            className={`w-full justify-start text-sm ${
+                            className={`group w-full justify-between text-sm font-semibold transition-all duration-200 ${
                               isActiveSubmodule
-                                ? 'bg-primary text-primary-foreground'
-                                : 'text-muted-foreground hover:bg-muted/70'
+                                ? 'bg-gradient-to-r from-primary via-accent-copper to-secondary text-primary-foreground shadow-[0_18px_32px_-18px_rgba(139,69,19,0.6)]'
+                                : 'text-muted-foreground hover:bg-sidebar-accent/70 hover:text-foreground'
                             }`}
                             onClick={() => {
                               onModuleChange?.(module.id);
@@ -208,7 +222,14 @@ export function PetiumSidebar({
                               setOpenCollapsedModule(null);
                             }}
                           >
-                            {submodule.label}
+                            <span>{submodule.label}</span>
+                            <ArrowUpRight
+                              className={`h-4 w-4 transition-all duration-200 ${
+                                isActiveSubmodule
+                                  ? 'opacity-100'
+                                  : '-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                              }`}
+                            />
                           </Button>
                         );
                       })}
