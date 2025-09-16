@@ -1,30 +1,54 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { PetiumLandingPage } from './components/PetiumLandingPage';
 import { PetiumLogin } from './components/autenticacao/PetiumLogin';
 import { PetiumCadastro } from './components/autenticacao/PetiumCadastro';
 import { PetiumRecuperacaoSenha } from './components/autenticacao/PetiumRecuperacaoSenha';
 import { PetiumSidebar } from './components/PetiumSidebar';
-import { PetiumDashboard } from './components/dashboard/PetiumDashboard';
-import { PetiumAgenda } from './components/agenda/PetiumAgenda';
-import { PetiumPets } from './components/pets/PetiumPets';
-import { PetiumFinanceiro } from './components/financeiro/PetiumFinanceiro';
-import { PetiumClientes } from './components/clientes/PetiumClientes';
-import { PetiumRelatorios } from './components/relatorios/PetiumRelatorios';
-import { PetiumConfiguracoes } from './components/configuracoes/PetiumConfiguracoes';
-import { PetiumNotificacoes } from './components/comunicacao/PetiumNotificacoes';
-import { PetiumAjuda } from './components/suporte/PetiumAjuda';
-import { PetiumServicos } from './components/servicos/PetiumServicos';
-import { PetiumEstoque } from './components/estoque/PetiumEstoque';
-import { PetiumUsuarios } from './components/usuarios/PetiumUsuarios';
 import { Button } from './components/ui/button';
 import { Moon, Sun, Menu, X, Bell, User } from 'lucide-react';
+import { PetiumEapSubmoduleView } from './components/eap/PetiumEapSubmoduleView';
+import { eapModules } from './data/eap-structure';
 
 export default function App() {
   const [currentView, setCurrentView] = useState<'landing' | 'login' | 'cadastro' | 'recovery' | 'dashboard'>('landing');
-  const [activeSection, setActiveSection] = useState('dashboard');
+  const [activeModuleId, setActiveModuleId] = useState(eapModules[0]?.id ?? '');
+  const [activeSubmoduleId, setActiveSubmoduleId] = useState(
+    eapModules[0]?.submodules[0]?.id ?? ''
+  );
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  const activeModule = useMemo(() => {
+    return (
+      eapModules.find((module) => module.id === activeModuleId) ?? eapModules[0]
+    );
+  }, [activeModuleId]);
+
+  const activeSubmodule = useMemo(() => {
+    if (!activeModule) {
+      return undefined;
+    }
+
+    return (
+      activeModule.submodules.find((submodule) => submodule.id === activeSubmoduleId) ??
+      activeModule.submodules[0]
+    );
+  }, [activeModule, activeSubmoduleId]);
+
+  useEffect(() => {
+    if (!activeModule) {
+      return;
+    }
+
+    const hasActiveSubmodule = activeModule.submodules.some(
+      (submodule) => submodule.id === activeSubmoduleId
+    );
+
+    if (!hasActiveSubmodule) {
+      setActiveSubmoduleId(activeModule.submodules[0]?.id ?? '');
+    }
+  }, [activeModule, activeSubmoduleId]);
 
   const handleLogin = () => {
     setIsAuthenticated(true);
@@ -34,7 +58,8 @@ export default function App() {
   const handleLogout = () => {
     setIsAuthenticated(false);
     setCurrentView('landing');
-    setActiveSection('dashboard');
+    setActiveModuleId(eapModules[0]?.id ?? '');
+    setActiveSubmoduleId(eapModules[0]?.submodules[0]?.id ?? '');
   };
 
   const handleGoToCadastro = () => {
@@ -66,11 +91,36 @@ export default function App() {
     document.documentElement.classList.toggle('dark');
   };
 
+  const handleModuleChange = (moduleId: string) => {
+    if (!moduleId) {
+      return;
+    }
+
+    if (moduleId === activeModuleId) {
+      return;
+    }
+
+    const module = eapModules.find((item) => item.id === moduleId);
+    setActiveModuleId(moduleId);
+
+    if (module?.submodules?.length) {
+      setActiveSubmoduleId(module.submodules[0].id);
+    }
+  };
+
+  const handleSubmoduleChange = (submoduleId: string) => {
+    if (!submoduleId) {
+      return;
+    }
+
+    setActiveSubmoduleId(submoduleId);
+  };
+
   // Renderizar telas de autenticação
   if (!isAuthenticated) {
     if (currentView === 'landing') {
       return (
-        <PetiumLandingPage 
+        <PetiumLandingPage
           onLogin={handleLandingLogin}
           onSignup={handleLandingSignup}
         />
@@ -106,43 +156,14 @@ export default function App() {
     }
   }
 
-  const renderContent = () => {
-    switch (activeSection) {
-      case 'dashboard':
-        return <PetiumDashboard />;
-      case 'agenda':
-        return <PetiumAgenda />;
-      case 'clientes':
-        return <PetiumClientes />;
-      case 'pets':
-        return <PetiumPets />;
-      case 'servicos':
-        return <PetiumServicos />;
-      case 'estoque':
-        return <PetiumEstoque />;
-      case 'financeiro':
-        return <PetiumFinanceiro />;
-      case 'relatorios':
-        return <PetiumRelatorios />;
-      case 'comunicacao':
-        return <PetiumNotificacoes />;
-      case 'usuarios':
-        return <PetiumUsuarios />;
-      case 'configuracoes':
-        return <PetiumConfiguracoes />;
-      case 'ajuda':
-        return <PetiumAjuda />;
-      default:
-        return <PetiumDashboard />;
-    }
-  };
-
   return (
     <div className={`flex h-screen bg-background ${darkMode ? 'dark' : ''}`}>
       {/* Sidebar */}
       <PetiumSidebar
-        activeSection={activeSection}
-        onSectionChange={setActiveSection}
+        activeModuleId={activeModule?.id ?? ''}
+        activeSubmoduleId={activeSubmodule?.id ?? ''}
+        onModuleChange={handleModuleChange}
+        onSubmoduleChange={handleSubmoduleChange}
         collapsed={sidebarCollapsed}
       />
 
@@ -159,14 +180,25 @@ export default function App() {
             >
               {sidebarCollapsed ? <Menu className="h-4 w-4" /> : <X className="h-4 w-4" />}
             </Button>
-            
-            <div className="hidden md:block">
+
+            {activeModule && activeSubmodule && (
+              <div className="hidden md:flex flex-col">
+                <span className="text-xs uppercase tracking-wide text-muted-foreground">
+                  {activeModule.label}
+                </span>
+                <span className="text-sm font-semibold text-foreground">
+                  {activeSubmodule.label}
+                </span>
+              </div>
+            )}
+
+            <div className="hidden lg:block">
               <p className="text-sm text-muted-foreground">
-                {new Date().toLocaleDateString('pt-BR', { 
-                  weekday: 'long', 
-                  year: 'numeric', 
-                  month: 'long', 
-                  day: 'numeric' 
+                {new Date().toLocaleDateString('pt-BR', {
+                  weekday: 'long',
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric'
                 })}
               </p>
             </div>
@@ -211,7 +243,9 @@ export default function App() {
 
         {/* Page Content */}
         <main className="flex-1 overflow-y-auto p-8">
-          {renderContent()}
+          {activeModule && activeSubmodule && (
+            <PetiumEapSubmoduleView module={activeModule} submodule={activeSubmodule} />
+          )}
         </main>
       </div>
     </div>
