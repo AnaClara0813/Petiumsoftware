@@ -22,7 +22,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  CircleHelp,
   FileDown,
   LayoutGrid,
   List,
@@ -147,8 +146,8 @@ export function PetiumEapSubmoduleView({ module, submodule }: PetiumEapSubmodule
 
   const highlightLayout =
     layoutMode === 'grid'
-      ? 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3'
-      : 'flex flex-col gap-3';
+      ? 'grid gap-6 sm:grid-cols-2 xl:grid-cols-3'
+      : 'flex flex-col gap-6';
 
   return (
     <div className="space-y-12">
@@ -156,7 +155,7 @@ export function PetiumEapSubmoduleView({ module, submodule }: PetiumEapSubmodule
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink className="text-muted-foreground hover:text-foreground">
+              <BreadcrumbLink className="text-[#6b6254] hover:text-[#2f281e]">
                 {module.label}
               </BreadcrumbLink>
             </BreadcrumbItem>
@@ -167,44 +166,45 @@ export function PetiumEapSubmoduleView({ module, submodule }: PetiumEapSubmodule
           </BreadcrumbList>
         </Breadcrumb>
 
-        <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-card/80 p-6 shadow-[0_32px_70px_-45px_rgba(139,69,19,0.65)] sm:p-8">
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/10 via-secondary/10 to-transparent dark:from-primary/25 dark:via-secondary/15" />
-          <div className="pointer-events-none absolute -top-24 right-12 h-56 w-56 rounded-full bg-secondary/30 blur-3xl opacity-70" />
-          <div className="pointer-events-none absolute bottom-0 left-6 h-32 w-32 bg-[radial-gradient(circle,rgba(255,215,0,0.18),transparent_60%)] opacity-70" />
-          <div className="relative z-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div className="space-y-4">
-              <Badge className="w-fit border-none bg-primary/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.35em] text-primary">
+        <section className="rounded-3xl border border-[#e4d8c4] bg-white p-8 shadow-[0_18px_48px_rgba(0,0,0,0.08)]">
+          <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+            <div className="space-y-5">
+              <Badge className="w-fit border border-[#c8a24e] bg-[#fff9f0] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.32em] text-[#b59b69]">
                 {module.label}
               </Badge>
-              <div className="space-y-3">
-                <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-                  {submodule.label}
-                </h1>
-                <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
+              <div className="space-y-4">
+                <div>
+                  <h1 className="text-3xl font-semibold text-[#2f281e] sm:text-4xl">
+                    {submodule.label}
+                  </h1>
+                  <span className="mt-3 block h-[2px] w-20 rounded-full bg-[#c8a24e]" />
+                </div>
+                <p className="text-base leading-relaxed text-[#6b6254]">
                   {submodule.description}
                 </p>
+                <p className="text-sm text-[#8a7f6d]">
+                  {module.description}
+                </p>
               </div>
-              <p className="text-sm text-muted-foreground md:text-base">
-                {module.description}
-              </p>
             </div>
 
             {primaryQuickAction && (
-              <div className="w-full max-w-sm rounded-2xl border border-primary/30 bg-primary/5 p-5 shadow-inner shadow-primary/20 backdrop-blur-sm">
-                <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.35em] text-primary">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Ação principal
+              <div className="w-full max-w-sm rounded-3xl border border-[#e4d8c4] bg-[#fff9f0] p-6 shadow-[0_12px_28px_rgba(0,0,0,0.06)]">
+                <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-[#b59b69]">
+                  <CheckCircle2 className="h-4 w-4" /> Ação principal
                 </span>
-                <p className="mt-3 text-sm text-muted-foreground">
+                <p className="mt-4 text-sm text-[#6b6254]">
                   {getQuickActionHint(primaryQuickAction)}
                 </p>
                 <Button
+                  variant="ghost"
                   size="lg"
-                  className="mt-4 w-full justify-between rounded-xl px-5 py-5 text-base"
+                  className="mt-6 w-full justify-between rounded-2xl border border-[#c8a24e] bg-[#c8a24e] px-6 py-6 text-base font-semibold text-white hover:bg-[#d8b86f]"
                   onClick={() => handleQuickAction(primaryQuickAction)}
                 >
                   <span className="flex items-center gap-3">
                     {loadingAction === primaryQuickAction ? (
-                      <Loader2 className="h-5 w-5 animate-spin" />
+                      <Loader2 className="h-5 w-5" />
                     ) : (
                       <PlusCircle className="h-5 w-5" />
                     )}
@@ -214,20 +214,20 @@ export function PetiumEapSubmoduleView({ module, submodule }: PetiumEapSubmodule
                   </span>
                   <ArrowUpRight className="h-5 w-5" />
                 </Button>
-                <p className="mt-3 flex items-center gap-2 text-xs font-medium text-primary/80">
-                  <Sparkles className="h-4 w-4" /> Recomendado pelo PETIUM para começar bem.
+                <p className="mt-4 flex items-center gap-2 text-xs font-medium text-[#b59b69]">
+                  <Sparkles className="h-4 w-4" /> Recomendado para começar pelo essencial.
                 </p>
               </div>
             )}
           </div>
-        </div>
+        </section>
 
         {celebration && (
-          <div className="flex items-center gap-3 rounded-2xl border border-secondary/40 bg-secondary/20 px-4 py-3 text-sm text-secondary-foreground shadow-sm animate-in fade-in-0 slide-in-from-top-2">
-            <Trophy className="h-5 w-5" />
-            <div className="flex flex-col">
+          <div className="flex items-center gap-3 rounded-3xl border border-[#e4d8c4] bg-white px-6 py-4 text-sm text-[#2f281e] shadow-[0_12px_28px_rgba(0,0,0,0.06)]">
+            <Trophy className="h-5 w-5 text-[#c8a24e]" />
+            <div className="flex flex-col gap-1">
               <span className="font-semibold">Parabéns!</span>
-              <span className="text-xs text-secondary-foreground/80">
+              <span className="text-xs text-[#6b6254]">
                 A ação “{celebration}” foi concluída com sucesso. Continue acelerando o PETIUM!
               </span>
             </div>
@@ -235,39 +235,47 @@ export function PetiumEapSubmoduleView({ module, submodule }: PetiumEapSubmodule
         )}
       </div>
 
-      <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold text-foreground md:text-xl">
-            Highlights operacionais
-          </h2>
-          <div className="flex items-center gap-1.5 rounded-full border border-border/60 bg-card/80 p-1">
+      <section className="space-y-6 rounded-3xl border border-[#e4d8c4] bg-white p-8 shadow-[0_18px_48px_rgba(0,0,0,0.08)]">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-3">
+            <div>
+              <h2 className="text-xl font-semibold text-[#2f281e]">
+                Highlights operacionais
+              </h2>
+              <span className="mt-2 block h-[2px] w-16 rounded-full bg-[#c8a24e]" />
+            </div>
+            <p className="text-sm text-[#6b6254] max-w-2xl">
+              Revisão rápida dos indicadores mais relevantes para o submódulo.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 rounded-full border border-[#e4d8c4] bg-[#fdfaf4] p-1.5">
             <Button
               type="button"
-              variant={layoutMode === 'grid' ? 'secondary' : 'ghost'}
+              variant="ghost"
               size="sm"
-              className={`h-8 rounded-full px-3 text-xs font-semibold ${
+              className={`h-9 rounded-full px-4 text-xs font-semibold ${
                 layoutMode === 'grid'
-                  ? 'bg-secondary text-secondary-foreground shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'border border-[#c8a24e] bg-white text-[#2f281e]'
+                  : 'text-[#6b6254]'
               }`}
               aria-pressed={layoutMode === 'grid'}
               onClick={() => setLayoutMode('grid')}
             >
-              <LayoutGrid className="mr-1 h-3.5 w-3.5" /> Grid
+              <LayoutGrid className="mr-2 h-4 w-4" /> Grid
             </Button>
             <Button
               type="button"
-              variant={layoutMode === 'list' ? 'secondary' : 'ghost'}
+              variant="ghost"
               size="sm"
-              className={`h-8 rounded-full px-3 text-xs font-semibold ${
+              className={`h-9 rounded-full px-4 text-xs font-semibold ${
                 layoutMode === 'list'
-                  ? 'bg-secondary text-secondary-foreground shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'border border-[#c8a24e] bg-white text-[#2f281e]'
+                  : 'text-[#6b6254]'
               }`}
               aria-pressed={layoutMode === 'list'}
               onClick={() => setLayoutMode('list')}
             >
-              <List className="mr-1 h-3.5 w-3.5" /> Lista
+              <List className="mr-2 h-4 w-4" /> Lista
             </Button>
           </div>
         </div>
@@ -279,53 +287,55 @@ export function PetiumEapSubmoduleView({ module, submodule }: PetiumEapSubmodule
             return (
               <Card
                 key={highlight.title}
-                className={`group relative overflow-hidden border border-border/60 bg-card/90 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-xl ${
-                  layoutMode === 'list' ? 'md:flex md:items-center md:justify-between' : ''
-                }`}
+                className={`border border-[#e4d8c4] bg-white shadow-[0_12px_32px_rgba(0,0,0,0.06)] ${
+                  layoutMode === 'list' ? 'md:flex md:items-start md:justify-between' : ''
+                } rounded-3xl`}
               >
                 <CardContent
                   className={`${
                     layoutMode === 'grid'
-                      ? 'flex h-full flex-col gap-4 p-6'
-                      : 'flex h-full flex-col gap-4 p-6 md:flex-row md:items-start md:gap-6'
+                      ? 'flex h-full flex-col gap-6 p-8'
+                      : 'flex h-full flex-col gap-6 p-8 md:flex-row md:items-start md:gap-8'
                   }`}
                 >
-                  <span className="rounded-xl bg-primary/10 p-3 text-primary shadow-inner shadow-primary/10 transition-colors duration-200 group-hover:bg-primary/15 group-hover:text-primary-foreground">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#e4d8c4] bg-[#fff9f0] text-[#c8a24e]">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <div className="space-y-2">
-                    <CardTitle className="text-base font-semibold text-foreground">
+                  <div className="space-y-3">
+                    <CardTitle className="text-lg font-semibold text-[#2f281e]">
                       {highlight.title}
                     </CardTitle>
-                    <CardDescription className="text-sm leading-relaxed text-muted-foreground">
+                    <CardDescription className="text-sm leading-relaxed text-[#6b6254]">
                       {highlight.description}
                     </CardDescription>
                   </div>
                 </CardContent>
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-primary/40 via-secondary/50 to-transparent transition-transform duration-300 group-hover:scale-x-100" />
               </Card>
             );
           })}
         </div>
-      </div>
+      </section>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         {(secondaryQuickActions.length > 0 || !primaryQuickAction) && (
-          <Card className="border border-primary/25 bg-card/90 shadow-[0_30px_60px_-40px_rgba(139,69,19,0.5)]">
-            <CardHeader className="flex flex-col gap-3 pb-2">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.35em] text-primary">
-                <CircleHelp className="h-3.5 w-3.5" /> Fluxos inteligentes
-              </div>
-              <div className="space-y-1">
-                <CardTitle className="text-lg font-semibold text-foreground">
-                  Ações rápidas complementares
-                </CardTitle>
-                <CardDescription className="text-sm leading-relaxed">
-                  Dispare rotinas com feedback visual e acompanhe o status em tempo real.
+          <Card className="rounded-3xl border border-[#e4d8c4] bg-white shadow-[0_18px_48px_rgba(0,0,0,0.08)]">
+            <CardHeader className="gap-4 px-8 pt-8">
+              <div className="space-y-2">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-[0.32em] text-[#b59b69]">
+                    Fluxos inteligentes
+                  </span>
+                  <h3 className="mt-3 text-xl font-semibold text-[#2f281e]">
+                    Ações rápidas complementares
+                  </h3>
+                  <span className="mt-2 block h-[2px] w-16 rounded-full bg-[#c8a24e]" />
+                </div>
+                <CardDescription className="text-sm leading-relaxed text-[#6b6254]">
+                  Dispare rotinas com clareza e acompanhe o status em tempo real.
                 </CardDescription>
               </div>
             </CardHeader>
-            <CardContent className="space-y-3">
+            <CardContent className="space-y-4 px-8 pb-8">
               {(secondaryQuickActions.length > 0 ? secondaryQuickActions : submodule.quickActions).map((action) => {
                 const Icon = getQuickActionIcon(action);
                 const isLoading = loadingAction === action;
@@ -335,36 +345,32 @@ export function PetiumEapSubmoduleView({ module, submodule }: PetiumEapSubmodule
                   <Button
                     key={action}
                     variant="ghost"
-                    className={`group w-full items-start justify-start rounded-2xl border px-4 py-4 text-left text-sm font-semibold transition-all duration-200 ${
+                    className={`flex w-full items-start justify-between rounded-2xl border px-5 py-4 text-left text-sm font-semibold ${
                       isActive
-                        ? 'border-primary/40 bg-primary/10 shadow-[0_18px_32px_-18px_rgba(139,69,19,0.6)]'
-                        : 'border-border/60 bg-card/80 hover:border-primary/30 hover:bg-primary/5'
+                        ? 'border-[#c8a24e] bg-[#fff9f0] text-[#2f281e] shadow-[0_10px_26px_rgba(0,0,0,0.08)]'
+                        : 'border-[#e4d8c4] bg-white text-[#5f5647] hover:bg-[#fdf5e6]'
                     }`}
                     onClick={() => handleQuickAction(action)}
                   >
-                    <div className="flex w-full items-start gap-3">
+                    <div className="flex w-full items-start gap-4">
                       <span
-                        className={`rounded-xl p-2.5 text-primary transition-colors duration-200 ${
+                        className={`flex h-10 w-10 items-center justify-center rounded-2xl border ${
                           isActive
-                            ? 'bg-primary text-primary-foreground'
-                            : 'bg-primary/10 group-hover:bg-primary group-hover:text-primary-foreground'
+                            ? 'border-[#c8a24e] bg-[#c8a24e] text-white'
+                            : 'border-[#e4d8c4] bg-[#fff9f0] text-[#c8a24e]'
                         }`}
                       >
-                        {isLoading ? (
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                        ) : (
-                          <Icon className="h-4 w-4" />
-                        )}
+                        {isLoading ? <Loader2 className="h-4 w-4" /> : <Icon className="h-4 w-4" />}
                       </span>
                       <div className="flex-1 space-y-1">
-                        <span className="block text-sm font-semibold text-foreground">
+                        <span className="block text-sm font-semibold text-[#2f281e]">
                           {action}
                         </span>
-                        <span className="block text-xs font-medium leading-snug text-muted-foreground">
+                        <span className="block text-xs leading-snug text-[#6b6254]">
                           {getQuickActionHint(action)}
                         </span>
                       </div>
-                      <ArrowUpRight className="mt-1 h-4 w-4 text-primary transition-transform duration-200 group-hover:translate-x-1" />
+                      <ArrowUpRight className="mt-1 h-4 w-4 text-[#c8a24e]" />
                     </div>
                   </Button>
                 );
@@ -373,30 +379,33 @@ export function PetiumEapSubmoduleView({ module, submodule }: PetiumEapSubmodule
           </Card>
         )}
 
-        <Card className="border border-border/60 bg-card/90 shadow-sm">
-          <CardHeader className="flex flex-col gap-3 pb-2">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.35em] text-muted-foreground">
-              <Sparkles className="h-3.5 w-3.5" /> Qualidade garantida
-            </div>
-            <div className="space-y-1">
-              <CardTitle className="text-lg font-semibold text-foreground">
-                Boas práticas recomendadas
-              </CardTitle>
-              <CardDescription className="text-sm leading-relaxed">
+        <Card className="rounded-3xl border border-[#e4d8c4] bg-white shadow-[0_18px_48px_rgba(0,0,0,0.08)]">
+          <CardHeader className="gap-4 px-8 pt-8">
+            <div className="space-y-2">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-[0.32em] text-[#b59b69]">
+                  Qualidade garantida
+                </span>
+                <h3 className="mt-3 text-xl font-semibold text-[#2f281e]">
+                  Boas práticas recomendadas
+                </h3>
+                <span className="mt-2 block h-[2px] w-16 rounded-full bg-[#c8a24e]" />
+              </div>
+              <CardDescription className="text-sm leading-relaxed text-[#6b6254]">
                 Diretrizes para garantir consistência, segurança e uma experiência premium.
               </CardDescription>
             </div>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-4 px-8 pb-8">
             {submodule.bestPractices.map((practice) => (
               <div
                 key={practice}
-                className="group flex items-start gap-3 rounded-2xl border border-border/60 bg-muted/30 px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/10"
+                className="flex items-start gap-3 rounded-2xl border border-[#e4d8c4] bg-[#fdfaf4] px-4 py-4"
               >
-                <span className="mt-0.5 rounded-xl bg-muted p-2 text-primary shadow-inner shadow-primary/10">
+                <span className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-2xl border border-[#e4d8c4] bg-white text-[#c8a24e]">
                   <Sparkles className="h-4 w-4" />
                 </span>
-                <p className="text-sm leading-relaxed text-muted-foreground group-hover:text-foreground">
+                <p className="text-sm leading-relaxed text-[#5f5647]">
                   {practice}
                 </p>
               </div>
