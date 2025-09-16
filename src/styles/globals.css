@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  
+  /* PETIUM Premium Color Palette */
+  --background: #fefbf8;
+  --foreground: #1a1611;
+  --card: #ffffff;
+  --card-foreground: #1a1611;
+  --popover: #ffffff;
+  --popover-foreground: #1a1611;
+  
+  /* Primary PETIUM Colors - Sophisticated warm tones */
+  --primary: #8b4513;
+  --primary-foreground: #fefbf8;
+  --primary-light: #b8651d;
+  --primary-dark: #6b3410;
+  
+  /* Premium accent colors with copper/gold touches */
+  --secondary: #d4af37;
+  --secondary-foreground: #1a1611;
+  --accent: #f4e4bc;
+  --accent-foreground: #1a1611;
+  --accent-copper: #cd7f32;
+  --accent-gold: #ffd700;
+  
+  /* Neutral sophisticated tones */
+  --muted: #f5f1eb;
+  --muted-foreground: #6b6358;
+  --border: #e8e0d6;
+  --input: transparent;
+  --input-background: #f9f6f1;
+  --switch-background: #e0d4c8;
+  
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --ring: #8b4513;
+  
+  /* Pet-themed colors */
+  --pet-warm: #ff8c69;
+  --pet-calm: #87ceeb;
+  --pet-playful: #ffa500;
+  --pet-trust: #dda0dd;
+  
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --radius: 0.875rem;
+  
+  /* Charts with warm tones */
+  --chart-1: #8b4513;
+  --chart-2: #cd7f32;
+  --chart-3: #d4af37;
+  --chart-4: #ff8c69;
+  --chart-5: #dda0dd;
+  
+  /* Sidebar PETIUM theme */
+  --sidebar: #fefbf8;
+  --sidebar-foreground: #1a1611;
+  --sidebar-primary: #8b4513;
+  --sidebar-primary-foreground: #fefbf8;
+  --sidebar-accent: #f5f1eb;
+  --sidebar-accent-foreground: #1a1611;
+  --sidebar-border: #e8e0d6;
+  --sidebar-ring: #8b4513;
+}
+
+.dark {
+  --background: #1a1611;
+  --foreground: #fefbf8;
+  --card: #2a251f;
+  --card-foreground: #fefbf8;
+  --popover: #2a251f;
+  --popover-foreground: #fefbf8;
+  --primary: #d4af37;
+  --primary-foreground: #1a1611;
+  --secondary: #cd7f32;
+  --secondary-foreground: #fefbf8;
+  --muted: #3a332a;
+  --muted-foreground: #b8a894;
+  --accent: #4a4035;
+  --accent-foreground: #fefbf8;
+  --border: #3a332a;
+  --input: #3a332a;
+  --ring: #d4af37;
+  --sidebar: #2a251f;
+  --sidebar-foreground: #fefbf8;
+  --sidebar-primary: #d4af37;
+  --sidebar-primary-foreground: #1a1611;
+  --sidebar-accent: #3a332a;
+  --sidebar-accent-foreground: #fefbf8;
+  --sidebar-border: #3a332a;
+  --sidebar-ring: #d4af37;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-copper: var(--accent-copper);
+  --color-accent-gold: var(--accent-gold);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-pet-warm: var(--pet-warm);
+  --color-pet-calm: var(--pet-calm);
+  --color-pet-playful: var(--pet-playful);
+  --color-pet-trust: var(--pet-trust);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  .font-heading {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+/**
+ * PETIUM Premium Typography
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.875rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+
+    h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    p {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    button {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* PETIUM Animations and Effects */
+@keyframes petiumGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(139, 69, 19, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(139, 69, 19, 0);
+  }
+}
+
+@keyframes petiumBounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -8px, 0);
+  }
+  70% {
+    transform: translate3d(0, -4px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.petium-glow {
+  animation: petiumGlow 2s infinite;
+}
+
+.petium-bounce {
+  animation: petiumBounce 1s ease-in-out;
+}
+
+/* Premium shadows and effects */
+.petium-shadow {
+  box-shadow: 0 10px 30px -12px rgba(139, 69, 19, 0.25);
+}
+
+.petium-card {
+  background: linear-gradient(145deg, #ffffff 0%, #fefbf8 100%);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  box-shadow: 0 8px 32px rgba(139, 69, 19, 0.08);
+}
+
+.dark .petium-card {
+  background: linear-gradient(145deg, #2a251f 0%, #3a332a 100%);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
