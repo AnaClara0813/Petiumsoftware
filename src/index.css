@@ -6233,12 +6233,41 @@ html {
   }
 }
 
+@keyframes petiumFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes petiumBlink {
+  0%, 45%, 55%, 100% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(0.2);
+  }
+}
+
 .petium-glow {
   animation: 2s infinite petiumGlow;
 }
 
 .petium-bounce {
   animation: 1s ease-in-out petiumBounce;
+}
+
+.petium-float {
+  animation: 4s ease-in-out infinite petiumFloat;
+}
+
+.petium-blink {
+  animation: 4s ease-in-out infinite petiumBlink;
+  transform-origin: center;
 }
 
 .petium-shadow {
